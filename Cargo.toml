@@ -1,0 +1,67 @@
+[package]
+name = "playwright_automation"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+playwright = { version = "0.0.20", optional = true }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+actix-files = { version = "0.6", optional = true }
+actix-web = { version = "4", optional = true, features = ["macros"] }
+wasm-bindgen = "0.2"
+console_error_panic_hook = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"], optional = true }
+futures = { version = "0.3", optional = true }
+
+[dependencies.leptos]
+version = "0.6"
+features = []
+
+[dependencies.leptos_meta]
+version = "0.6"
+features = []
+
+[dependencies.leptos_router]
+version = "0.6"
+features = []
+
+[dependencies.leptos_actix]
+version = "0.6"
+optional = true
+
+[features]
+hydrate = ["leptos/hydrate", "leptos_meta/hydrate", "leptos_router/hydrate"]
+ssr = [
+    "dep:actix-files",
+    "dep:actix-web",
+    "dep:leptos_actix",
+    "dep:playwright",
+    "dep:reqwest",
+    "dep:serde_json",
+    "dep:futures",
+    "leptos/ssr",
+    "leptos_meta/ssr",
+    "leptos_router/ssr",
+]
+default = ["ssr"]
+
+[package.metadata.leptos]
+output-name = "playwright_automation"
+site-root = "target/site"
+site-pkg-dir = "pkg"
+style-file = "style/main.css"
+assets-dir = "assets"
+site-addr = "127.0.0.1:3000"
+reload-port = 3001
+end2end-cmd = "cargo test --package end2end"
+end2end-browser = "chromium"
+env = "DEV"
+bin-features = ["ssr"]
+bin-default-features = false
+lib-features = ["hydrate"]
+lib-default-features = false

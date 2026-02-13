@@ -1,0 +1,17 @@
+{
+  "government_site": {
+    "name": "John Doe",
+    "id_number": "123456789",
+    "address": "123 Main St",
+    "username": "admin",
+    "password": "admin"
+  },
+  "utility_site": {
+    "account_id": "UTIL-001",
+    "meter_reading": "456.78",
+    "custname": "John Doe",
+    "custtel": "+1-555-0100",
+    "custemail": "john.doe@example.com",
+    "comments": "Automated form submission."
+  }
+}
